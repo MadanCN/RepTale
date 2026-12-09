@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0f1115;
+  --color-ink-2: #2a2e36;
+  --color-muted: #6b7280;
+  --color-line: #e7e5df;
+  --color-paper: #f7f6f2;
+  --color-card: #ffffff;
+  --color-brand: #ff5a1f;
+  --color-brand-soft: #fff0e9;
+  --color-lime: #b8f24a;
+  --color-ok: #16a34a;
+  --color-warn: #d97706;
+  --color-bad: #dc2626;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius-xl: 14px;
+}
+
+html, body { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+@utility card {
+  @apply bg-card rounded-xl border border-line;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-ink text-white hover:bg-ink-2;
+}
+@utility btn-brand {
+  @apply btn bg-brand text-white hover:brightness-95;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-white hover:bg-paper;
+}
+@utility input {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-ink focus:ring-2 focus:ring-ink/10;
+}
+@utility label {
+  @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-muted;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold;
+}
+@utility h1 {
+  @apply text-2xl font-bold tracking-tight;
+}
+@utility kpi {
+  @apply text-3xl font-bold tabular-nums tracking-tight;
+}
