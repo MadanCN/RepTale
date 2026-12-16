@@ -1,6 +1,7 @@
 import { requireGym } from "@/lib/gym";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
+import { movekitPoster, movekitVideo } from "@/lib/movekit";
 
 const MUSCLES = ["chest", "lats", "middle back", "lower back", "shoulders", "biceps", "triceps", "forearms", "abdominals", "quadriceps", "hamstrings", "glutes", "calves", "traps", "neck", "adductors", "abductors"];
 
@@ -18,7 +19,7 @@ export default async function Exercises({ searchParams }: { searchParams: Promis
   return (
     <div>
       <h1 className="h1">Exercise library</h1>
-      <p className="mt-1 text-sm text-muted">880+ exercises with photos and step-by-step instructions. Source: free-exercise-db (public domain).</p>
+      <p className="mt-1 text-sm text-muted">880+ exercises with photos and step-by-step instructions. Source: free-exercise-db (public domain). 3D animations by <a href="https://movekit.com" rel="noopener" className="underline">MoveKit</a>; exercise matching data by MoveKit, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener nofollow" className="underline">CC BY 4.0</a>.</p>
       <form className="mt-5 flex flex-wrap gap-2">
         <input name="q" defaultValue={q} placeholder="Search" className="input max-w-xs" aria-label="Search exercises" />
         <select name="muscle" defaultValue={muscle} className="input max-w-[200px]" aria-label="Muscle">
@@ -29,7 +30,11 @@ export default async function Exercises({ searchParams }: { searchParams: Promis
       </form>
       {one && (
         <section className="card mt-6 grid gap-6 p-5 md:grid-cols-2">
-          <div className="grid grid-cols-2 gap-2">{one.image_paths.map((p: string) => <img key={p} src={p} alt={`${one.name} position`} className="w-full rounded-lg" />)}</div>
+          {one.movekit_slug ? (
+            <video key={one.movekit_slug} src={movekitVideo(one.movekit_slug)} poster={movekitPoster(one.movekit_slug)} autoPlay loop muted playsInline aria-label={`${one.name} animation`} className="aspect-square w-full rounded-lg bg-white object-contain" />
+          ) : (
+            <div className="grid grid-cols-2 gap-2">{one.image_paths.map((p: string) => <img key={p} src={p} alt={`${one.name} position`} className="w-full rounded-lg" />)}</div>
+          )}
           <div>
             <h2 className="text-xl font-bold">{one.name}</h2>
             <p className="mt-1 text-sm capitalize text-muted">{[one.equipment, one.level, ...one.primary_muscles].filter(Boolean).join(" · ")}</p>
